@@ -62,7 +62,7 @@ export default function ChickenLeg(){
   scene.add(rim);
 
   const leg=buildLeg();
-  leg.scale.setScalar(1.25);
+  leg.scale.setScalar(0.9);
   scene.add(leg);
 
   let x=0,targetX=0,raf=0;
@@ -81,9 +81,9 @@ export default function ChickenLeg(){
    const halfH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.z;
    const halfW=halfH*camera.aspect;
    const side=Math.floor(p*4)%2===0?1:-1;
-   targetX=side*halfW*0.62;
+   targetX=side*halfW*0.55;
    x+=(targetX-x)*0.06;
-   leg.position.set(x,halfH*(0.85-1.7*p),0);
+   leg.position.set(x,halfH*(0.4-0.8*p),0);
    leg.rotation.y+=0.012;
    leg.rotation.z=Math.sin(p*Math.PI*4)*0.25;
    renderer.render(scene,camera);

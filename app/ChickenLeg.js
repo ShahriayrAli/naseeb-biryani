@@ -34,7 +34,7 @@ export default function ChickenLeg(){
    const dims=box.getSize(new THREE.Vector3());
    const center=box.getCenter(new THREE.Vector3());
    model.position.sub(center);
-   model.scale.setScalar(2/Math.max(dims.x,dims.y,dims.z));
+   model.scale.setScalar(1.2/Math.max(dims.x,dims.y,dims.z));
    pivot.add(model);
   });
 
@@ -53,7 +53,7 @@ export default function ChickenLeg(){
    const p=Math.min(1,Math.max(0,scrollY/max));
    const halfH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.z;
    const halfW=halfH*camera.aspect;
-   targetX=THREE.MathUtils.lerp(-halfW*0.6,halfW*0.6,p);
+   targetX=THREE.MathUtils.lerp(-halfW*0.9,halfW*0.9,p);
    x+=(targetX-x)*0.1;
    pivot.position.set(x,0,0);
    pivot.rotation.z=THREE.MathUtils.lerp(Math.PI/2,Math.PI/4,p);

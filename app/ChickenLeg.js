@@ -53,12 +53,10 @@ export default function ChickenLeg(){
    const p=Math.min(1,Math.max(0,scrollY/max));
    const halfH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.z;
    const halfW=halfH*camera.aspect;
-   const side=Math.floor(p*4)%2===0?1:-1;
-   targetX=side*halfW*0.55;
-   x+=(targetX-x)*0.06;
-   pivot.position.set(x,halfH*(0.4-0.8*p),0);
-   pivot.rotation.y+=0.012;
-   pivot.rotation.z=Math.sin(p*Math.PI*4)*0.25;
+   targetX=THREE.MathUtils.lerp(-halfW*0.6,halfW*0.6,p);
+   x+=(targetX-x)*0.1;
+   pivot.position.set(x,0,0);
+   pivot.rotation.z=THREE.MathUtils.lerp(Math.PI/2,Math.PI/4,p);
    renderer.render(scene,camera);
    raf=requestAnimationFrame(frame);
   };

@@ -1,2 +1,3 @@
 import Site from './Site';
-export default function P(){return <Site page=""/>}
+import ChickenLeg from './ChickenLeg';
+export default function P(){return <><ChickenLeg/><Site page=""/></>}
